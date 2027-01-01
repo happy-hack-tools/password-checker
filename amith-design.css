@@ -1,0 +1,239 @@
+/* Amith Sandesh shared design system — main / blog / tools.
+   Palette: base #05080f, cyan #22d3ee, green #34f5a5. Glass cards, 16px radii.
+   Layering: html base colour -> body::before aurora (z 0) -> #am-bg canvas
+   network/wires (z 0, after ::before in paint order) -> content (z 1) ->
+   header/nav (z 60) -> shared UI (z 9990+). Page wrappers/sections are
+   transparent so the flowing network shows through; cards/inputs keep
+   translucent glass so text stays readable. */
+:root{--am-bg:#05080f;--am-card:rgba(13,21,38,.55);--am-line:rgba(34,211,238,.22);--am-txt:#e8eefc;--am-mut:#a8b8d4;--am-cyan:#22d3ee;--am-green:#34f5a5;--am-radius:16px}
+html{scroll-behavior:smooth;background:#05080f}
+body{background:transparent!important;color:var(--am-txt)}
+/* aurora wash behind the canvas; base colour lives on html only */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 50% at 15% 0%,rgba(34,211,238,.14),transparent 60%),radial-gradient(50% 40% at 85% 10%,rgba(52,245,165,.10),transparent 60%),radial-gradient(70% 60% at 50% 110%,rgba(34,211,238,.08),transparent 65%),linear-gradient(180deg,#05080f,#070d18 45%,#05080f)}
+#am-bg{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
+#am-fade{position:fixed;inset:0;background:var(--am-bg);z-index:9998;pointer-events:none;opacity:1;transition:opacity .45s ease}
+/* transparent page layers: React root + wrapper, blog/tools wrap, sections,
+   and any element painted with the old opaque base colour */
+#root,#root>div,main,.wrap,section,body [class*="bg-[#080c14]"]:not(button):not(a),body [class*="bg-[#05080f]"]:not(button):not(a){background:transparent!important;background-image:none!important}
+/* content sits above the canvas */
+#root,main,.wrap,#am-lab,#am-footer{position:relative;z-index:1}
+section{position:relative}
+/* header/nav above content, as translucent glass (position left to the site:
+   fixed/sticky headers keep working, z-index applies once positioned) */
+header{background:rgba(5,8,15,.55)!important;backdrop-filter:blur(12px);z-index:60}
+header nav{position:relative;z-index:61}
+footer{background:rgba(5,8,15,.45)!important;backdrop-filter:blur(10px);position:relative;z-index:1}
+/* cards keep translucent glass over the network */
+.card,.tool-card,article.post-card{background:var(--am-card)!important;border:1px solid var(--am-line)!important;border-radius:var(--am-radius)!important;backdrop-filter:blur(12px) saturate(1.2);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+/* React/Tailwind cards painted with an arbitrary hex bg get the same glass
+   instead of going fully transparent (rounded = card-like, not a wrapper) */
+[class*="bg-[#"][class*="rounded"]:not(button):not(a){background:var(--am-card)!important;backdrop-filter:blur(12px) saturate(1.2)}
+.card:hover{transform:translateY(-3px);border-color:rgba(52,245,165,.5)!important;box-shadow:0 12px 32px rgba(34,211,238,.12)}
+.btn,button.primary{background:linear-gradient(90deg,var(--am-cyan),var(--am-green))!important;color:#04202b!important;border-radius:12px!important;font-weight:700}
+/* form controls stay readable glass, never transparent */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select{background:rgba(13,21,38,.72)!important;color:var(--am-txt);border:1px solid var(--am-line)}
+/* section dock glow: JS adds .am-dock to the section crossing viewport centre */
+section{transition:box-shadow .6s ease}
+section.am-dock{box-shadow:inset 0 0 0 1px rgba(34,211,238,.18),inset 0 0 90px rgba(34,211,238,.05),0 0 44px rgba(52,245,165,.06)}
+section.am-dock>h2{text-shadow:0 0 22px rgba(34,211,238,.45)}
+#am-lab{max-width:960px;margin:28px auto 0;padding:14px 18px;border:1px solid var(--am-line);border-radius:var(--am-radius);background:var(--am-card);backdrop-filter:blur(12px) saturate(1.2);font:13px/1.7 ui-monospace,Menlo,monospace;color:var(--am-mut)}
+#am-lab b{color:var(--am-green)} #am-lab a{color:var(--am-cyan)}
+#am-footer{max-width:960px;margin:18px auto 0;padding:18px;color:var(--am-mut);font-size:14px;border-top:1px solid var(--am-line);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+#am-footer a{color:var(--am-cyan);text-decoration:none}
+#am-top{position:fixed;right:18px;bottom:18px;z-index:9990;width:44px;height:44px;border-radius:50%;border:1px solid var(--am-line);background:rgba(8,12,20,.85);color:var(--am-green);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+#am-top.show{opacity:1;pointer-events:auto}
+#am-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--am-cyan),var(--am-green));z-index:9991}
+#am-debug{position:fixed;left:12px;bottom:12px;z-index:9992;pointer-events:none;padding:6px 10px;border:1px solid var(--am-line);border-radius:999px;background:rgba(5,8,15,.82);backdrop-filter:blur(8px);color:var(--am-green);font:12px/1.5 ui-monospace,Menlo,monospace}
+#am-palette{position:fixed;inset:0;z-index:9999;background:rgba(4,7,13,.7);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+#am-palette.open{display:flex}
+#am-palette .box{width:min(560px,100%);background:#0d1526;border:1px solid var(--am-line);border-radius:var(--am-radius);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+#am-palette input{width:100%;padding:16px;background:transparent!important;border:0;border-bottom:1px solid var(--am-line);color:var(--am-txt);font-size:16px;outline:none;margin:0}
+#am-palette ul{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+#am-palette li{padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--am-mut);display:flex;justify-content:space-between;gap:12px}
+#am-palette li.sel,#am-palette li:hover{background:rgba(34,211,238,.12);color:var(--am-txt)}
+#am-palette li span{color:var(--am-green);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.am-reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.am-reveal.in{opacity:1;transform:none}
+.am-fav{float:right;background:none;border:0;cursor:pointer;font-size:18px;color:var(--am-mut);padding:2px}
+.am-fav.on{color:var(--am-green)}
+#am-toolsearch{width:100%;padding:13px;border-radius:12px;border:1px solid var(--am-line);background:rgba(13,21,38,.85)!important;color:var(--am-txt);font-size:16px;margin:18px 0 4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#am-fade{transition:none}.am-reveal{opacity:1;transform:none;transition:none}.card,section{transition:none}}
+/* a11y: visible focus everywhere, 44px tap targets in shared UI */
+:focus-visible{outline:3px solid var(--am-green);outline-offset:2px}
+#am-palette li{min-height:44px;align-items:center}
+#am-lab a,#am-footer a{display:inline-block;padding:4px 2px}
+.am-fav{min-width:44px;min-height:44px}
+@media (prefers-reduced-motion:reduce){#am-top,.card{transition:none}}
+
+/* wave2 contrast: small-text greys -> AA on dark bg (#6b7280 4.05 / #64748b 4.11 fail) */
+.text-gray-500{color:#9ca3af!important}.text-slate-500{color:#94a3b8!important}
+
+/* ============================================================
+   TOKEN SWEEP v2 (2027-01-01, 7-methods audit fix)
+   THE LOCK — 3 colours, 2 fonts, 1 spacing scale:
+   60% base    --am-bg    #05080f
+   30% support --am-card  rgba(13,21,38,.78) + text #e8eefc / muted #a8b8d4
+               (support tints derived from base, not new hues)
+   10% accent  cyan #22d3ee -> green #34f5a5 gradient family,
+               reserved for CTAs + key highlights only
+   Fonts: display "Space Grotesk", body "Inter" (labels: system
+   mono stack, no download — documented simplification).
+   Spacing: --s1..--s7 = 8/16/24/32/48/64/96. Nothing off-grid.
+   Type: display clamp, lead 20-24, body 16 floor, label 12-13.
+   Dense UI (tools/blog/case-studies) keeps smaller sizes with
+   the same hierarchy — hierarchy is the method there.
+   ============================================================ */
+:root{
+ --am-card:rgba(13,21,38,.78);
+ --am-font-display:"Space Grotesk",Inter,system-ui,sans-serif;
+ --am-font-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --am-font-label:ui-monospace,Menlo,Consolas,monospace;
+ --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
+ --am-story:0;
+}
+body{font-family:var(--am-font-body);font-size:16px;line-height:1.65}
+h1,h2,h3,.logo,.brand{font-family:var(--am-font-display)}
+/* scroll story: aurora accent drifts cyan->green as sections dock.
+   --am-story 0..1 set by amith-design.js dock observer. */
+body::before{background:radial-gradient(60% 50% at 15% 0%,rgba(34,211,238,calc(.14 - var(--am-story)*.06)),transparent 60%),radial-gradient(50% 40% at 85% 10%,rgba(52,245,165,calc(.08 + var(--am-story)*.10)),transparent 60%),radial-gradient(70% 60% at 50% 110%,rgba(34,211,238,.08),transparent 65%),linear-gradient(180deg,#05080f,#070d18 45%,#05080f);transition:background .8s ease}
+
+/* --- nav: never wrap, droplet has room, scrolls if truly tight --- */
+header nav{display:flex;flex-wrap:nowrap!important;align-items:center;gap:var(--s1);overflow-x:auto;scrollbar-width:none}
+header nav::-webkit-scrollbar{display:none}
+header nav a{white-space:nowrap;padding:var(--s1)!important;margin-left:0!important;font-size:14px}
+header .brand,header .logo{white-space:nowrap}
+/* case-studies top nav (inline styles there need the token override) */
+nav.top{flex-wrap:nowrap!important;overflow-x:auto;gap:var(--s2)!important;padding:var(--s2) 0!important;scrollbar-width:none}
+nav.top a{white-space:nowrap;padding:var(--s1) 0}
+
+/* --- micro-interactions: press + focus + transition everywhere --- */
+a,button,.btn,.cta,.fav-chip,.badge,input,textarea,select{transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+a:active,button:active,.btn:active,.cta:active{transform:translateY(1px) scale(.98)}
+.card:active,.tool-card:active,article.post-card:active{transform:translateY(-1px) scale(.995)}
+:focus-visible{outline:3px solid var(--am-green);outline-offset:2px;border-radius:8px}
+input:focus,textarea:focus,select:focus{border-color:var(--am-cyan)!important;box-shadow:0 0 0 3px rgba(34,211,238,.25);outline:none}
+@media(prefers-reduced-motion:reduce){
+ a,button,.btn,.cta,.card{transition:none!important}
+ a:active,button:active,.btn:active{transform:none}
+ /* reduced-motion leak fix: app matrix/top canvas + any decorative
+    canvas that is not our still-frame network/caustics goes away */
+ canvas:not(#am-bg):not(#lg-caustics){display:none!important}
+}
+/* motion budget: matrix-rain app canvas dimmed, network+caustics lead */
+canvas:not(#am-bg):not(#lg-caustics):not(#lg-ripple){opacity:.32}
+
+/* --- colour sweep: slate steps + off-palette hues onto tokens --- */
+.text-slate-100,.text-slate-200,.text-gray-100,.text-gray-200{color:var(--am-txt)!important}
+.text-slate-300,.text-slate-400,.text-gray-300,.text-gray-400{color:var(--am-mut)!important}
+.text-cyan-200,.text-cyan-300,.text-cyan-400{color:var(--am-cyan)!important}
+.text-emerald-300,.text-emerald-400,.text-green-300,.text-green-400{color:var(--am-green)!important}
+[class*="text-purple"],[class*="text-violet"],[class*="text-blue"],[class*="text-rose"],[class*="text-pink"]{color:var(--am-cyan)!important}
+.badge{color:var(--am-green)!important;background:rgba(52,245,165,.12)!important;border:1px solid rgba(52,245,165,.4)!important;padding:var(--s1) var(--s2)!important;border-radius:999px;font-size:13px}
+
+/* --- main type scale: premium hero, 16px body floor --- */
+#home h1{font-size:clamp(48px,7.2vw,104px)!important;line-height:1.02!important;letter-spacing:-.02em}
+section h2{font-size:clamp(32px,4vw,48px);line-height:1.12}
+#home p{font-size:clamp(20px,2vw,24px);line-height:1.55}
+section p,section li{font-size:16px;line-height:1.65}
+section p.text-sm,section li.text-sm,section p.text-xs{font-size:16px!important}
+#home li{font-size:14px}
+footer,footer p,footer li{font-size:14px}
+
+/* --- spacing sweep: off-grid Tailwind utilities onto 8px grid --- */
+.p-1{padding:var(--s1)!important}.p-3{padding:var(--s2)!important}.p-5{padding:var(--s3)!important}.p-7{padding:var(--s4)!important}
+.px-1{padding-left:var(--s1)!important;padding-right:var(--s1)!important}
+.px-3{padding-left:var(--s2)!important;padding-right:var(--s2)!important}
+.px-5{padding-left:var(--s3)!important;padding-right:var(--s3)!important}
+.py-1{padding-top:var(--s1)!important;padding-bottom:var(--s1)!important}
+.py-3{padding-top:var(--s2)!important;padding-bottom:var(--s2)!important}
+.py-5{padding-top:var(--s3)!important;padding-bottom:var(--s3)!important}
+.pt-3{padding-top:var(--s2)!important}.pb-3{padding-bottom:var(--s2)!important}
+.pt-5{padding-top:var(--s3)!important}.pb-5{padding-bottom:var(--s3)!important}
+.gap-1{gap:var(--s1)!important}.gap-3{gap:var(--s2)!important}.gap-5{gap:var(--s3)!important}.gap-7{gap:var(--s4)!important}
+.mt-1{margin-top:var(--s1)!important}.mt-3{margin-top:var(--s2)!important}.mt-5{margin-top:var(--s3)!important}.mt-7{margin-top:var(--s4)!important}
+.mb-1{margin-bottom:var(--s1)!important}.mb-3{margin-bottom:var(--s2)!important}.mb-5{margin-bottom:var(--s3)!important}.mb-7{margin-bottom:var(--s4)!important}
+.ml-3{margin-left:var(--s2)!important}.mr-3{margin-right:var(--s2)!important}
+.space-y-3>:not([hidden])~:not([hidden]){margin-top:var(--s2)!important}
+.space-y-5>:not([hidden])~:not([hidden]){margin-top:var(--s3)!important}
+
+/* --- shared chrome spacing onto grid --- */
+#am-lab{margin:var(--s4) auto 0;padding:var(--s2) var(--s3);font-size:13px}
+#am-footer{margin:var(--s3) auto 0;padding:var(--s3);gap:var(--s1) var(--s3)}
+#am-palette{padding:12vh var(--s2) var(--s2)}
+#am-palette ul{padding:var(--s1)}
+#am-palette li{padding:var(--s1) var(--s2)}
+#am-toolsearch{padding:var(--s2);margin:var(--s3) 0 var(--s1);border-radius:16px}
+.am-fav{padding:var(--s1)}
+
+/* --- blog/tools/case-studies dense-UI tokens --- */
+.wrap{padding:var(--s3) var(--s3) var(--s6)!important}
+.wrap h1{font-size:clamp(32px,5vw,40px);line-height:1.15;margin:var(--s4) 0 var(--s2)}
+.wrap h2{margin-top:var(--s5)}
+.wrap .lead{font-size:18px;line-height:1.6}
+.grid{gap:var(--s2)!important;margin-top:var(--s4)}
+.card,.tool-card,article.post-card{padding:var(--s3)!important;border-radius:16px!important}
+.card h3{font-size:20px;margin:0 0 var(--s1)}
+.card p{font-size:16px;margin:0 0 var(--s2)}
+.btn,.cta{padding:var(--s2) var(--s3)!important;border-radius:16px!important}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select{padding:var(--s2)!important;border-radius:16px;margin:var(--s1) 0}
+.out{padding:var(--s2);margin-top:var(--s2);border-radius:16px}
+.ad{padding:var(--s3);margin:var(--s4) 0;border-radius:16px}
+th,td{padding:var(--s1) var(--s2)!important}
+footer{margin-top:var(--s6);padding-top:var(--s3)}
+.cat-title{margin:var(--s5) 0 var(--s1)}
+.cat-sub{margin:0 0 var(--s2);color:var(--am-mut)}
+.meta,small,time{font-size:14px}
+.tag{padding:var(--s1) var(--s2)!important;margin:0 var(--s1) var(--s1) 0!important;font-size:12px}
+.verdict,blockquote{padding:var(--s2) var(--s3)!important;margin:var(--s3) 0!important}
+pre{padding:var(--s2)!important}
+code{padding:0 var(--s1)}
+/* blog featured card: support layer registers (60-30-10), no void */
+article.post-card,.post-card{background:rgba(13,21,38,.85)!important}
+/* tools card titles: accent tick instead of emoji icon */
+.grid .card h3{border-left:3px solid var(--am-green);padding-left:var(--s2)}
+
+/* --- analytics consent: compact, never covers the CTA --- */
+.am-consent{max-width:min(420px,calc(100vw - 32px))!important;padding:var(--s2)!important;font-size:14px!important;line-height:1.5!important;border-radius:16px!important}
+.am-consent button{padding:var(--s1) var(--s2)!important;font-size:14px!important}
+@media(max-width:640px){
+ .am-consent{left:var(--s2)!important;right:var(--s2)!important;bottom:var(--s2)!important;max-width:none!important}
+ #home h1{font-size:clamp(44px,13vw,56px)!important}
+ .wrap{padding:var(--s3) var(--s2) var(--s5)!important}
+ .wrap h1{font-size:32px;margin:var(--s3) 0 var(--s2)}
+}
+
+/* token sweep round 2: eyebrow labels stay labels, nav breathing room,
+   remaining half-step utilities, blog/case body font lock */
+#home p[class*="tracking"],section p[class*="tracking"]{font-size:13px!important;letter-spacing:.28em}
+header{gap:var(--s3)}
+header .brand,header .logo{flex:none}
+header nav{min-width:0;flex:1;justify-content:flex-start}
+@media(min-width:641px){header nav{justify-content:flex-end;margin-left:var(--s5)}}
+#am-lab a,#am-footer a{padding:var(--s1)}
+button,input,textarea,select{font-family:var(--am-font-body)}
+#app p,#app li,.wrap p,.wrap li,.wrap a{font-family:var(--am-font-body)}
+.p-2\.5{padding:var(--s1)!important}.px-2\.5{padding-left:var(--s1)!important;padding-right:var(--s1)!important}
+.py-2\.5{padding-top:var(--s1)!important;padding-bottom:var(--s1)!important}
+.gap-2\.5{gap:var(--s1)!important}.mt-2\.5{margin-top:var(--s1)!important}.mb-2\.5{margin-bottom:var(--s1)!important}
+.p-1\.5{padding:var(--s1)!important}.px-1\.5{padding-left:var(--s1)!important;padding-right:var(--s1)!important}
+.py-1\.5{padding-top:var(--s1)!important;padding-bottom:var(--s1)!important}
+.gap-1\.5{gap:var(--s1)!important}.mt-1\.5{margin-top:var(--s1)!important}.mb-1\.5{margin-bottom:var(--s1)!important}
+.p-3\.5{padding:var(--s2)!important}.px-3\.5{padding-left:var(--s2)!important;padding-right:var(--s2)!important}
+.py-3\.5{padding-top:var(--s2)!important;padding-bottom:var(--s2)!important}
+.gap-3\.5{gap:var(--s2)!important}.mt-3\.5{margin-top:var(--s2)!important}.mb-3\.5{margin-bottom:var(--s2)!important}
+.py-7{padding-top:var(--s4)!important;padding-bottom:var(--s4)!important}
+.px-7{padding-left:var(--s4)!important;padding-right:var(--s4)!important}
+.pt-7{padding-top:var(--s4)!important}.pb-7{padding-bottom:var(--s4)!important}
+.my-7{margin-top:var(--s4)!important;margin-bottom:var(--s4)!important}
+.space-y-7>:not([hidden])~:not([hidden]){margin-top:var(--s4)!important}
+.space-x-3>:not([hidden])~:not([hidden]){margin-left:var(--s2)!important}
+.space-x-2>:not([hidden])~:not([hidden]){margin-left:var(--s1)!important}
+
+/* round 3: blog nav duplicate main-anchors hidden (Home covers them),
+   eyebrow label size regardless of element, mobile nav trim */
+header.nav nav a[href^="/#"]{display:none}
+header.nav nav{margin-left:var(--s3)}
+#home :not(h1):not(h2)[class*="tracking"]{font-size:13px!important}
+@media(max-width:640px){header nav a[href*="instagram.com"]{display:none}}
+
+@media(max-width:640px){header.nav nav{justify-content:flex-start}}

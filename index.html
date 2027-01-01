@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Password Strength Checker | Happy Hack Tools</title><link rel="canonical" href="https://tools.itsmeeamith.tech/password-checker.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Happy Hack Tools"><meta property="og:title" content="Password Strength Checker | Happy Hack Tools"><meta property="og:description" content="Check how strong your password really is. Entropy, crack-time estimate and fixes — computed locally, never uploaded."><meta property="og:url" content="https://tools.itsmeeamith.tech/password-checker.html"><meta property="og:image" content="https://itsmeeamith.tech/hbimg.jpeg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://itsmeeamith.tech/hbimg.jpeg"><meta name="robots" content="index,follow"><meta name="description" content="Check how strong your password really is. Entropy, crack-time estimate and fixes — computed locally, never uploaded.">
+<style>
+:root{--bg:#0a0f1a;--card:#111a2e;--line:#1e2c4a;--txt:#e8eefc;--mut:#93a4c4;--acc:#22d3ee;--acc2:#a3e635}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;font-size:22px;color:var(--txt)}.logo span{color:var(--acc)}
+nav a{margin-left:16px;color:var(--mut);font-size:15px}
+h1{font-size:38px;line-height:1.15;margin:36px 0 10px}h2{margin-top:36px}
+.lead{color:var(--mut);font-size:18px;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 8px}.card p{color:var(--mut);margin:0 0 14px;font-size:15px}
+.btn{display:inline-block;background:var(--acc);color:#04202b;font-weight:700;padding:11px 20px;border-radius:10px;border:0;cursor:pointer;font-size:16px}
+.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+input[type=text],input[type=password],textarea{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0d1526;color:var(--txt);font-size:16px;margin:8px 0}
+label{font-size:14px;color:var(--mut)}
+.out{background:#0d1526;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:16px;word-break:break-all;white-space:pre-wrap}
+.meter{height:12px;background:#0d1526;border-radius:6px;overflow:hidden;margin:10px 0}.meter div{height:100%;width:0;transition:width .3s}
+.badge{display:inline-block;background:#132a1e;color:var(--acc2);border:1px solid #245c38;padding:3px 10px;border-radius:20px;font-size:13px;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:60px;padding-top:20px;color:var(--mut);font-size:14px}
+.ad{border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--mut);margin:28px 0;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:9px;text-align:left}
+.price{font-size:34px;font-weight:800}.strike{color:var(--mut);text-decoration:line-through;font-size:20px}
+</style><meta name="theme-color" content="#080c14"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080c14'/%3E%3Cpath d='M14 46 L32 18 L50 40' stroke='%2322d3ee' stroke-width='3' fill='none'/%3E%3Ccircle cx='14' cy='46' r='6' fill='%2334f5a5'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%2322d3ee'/%3E%3Ccircle cx='50' cy='40' r='6' fill='%2334f5a5'/%3E%3C/svg%3E"><meta name="mobile-web-app-capable" content="yes"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Password Strength Checker", "applicationCategory": "SecurityApplication", "operatingSystem": "Web browser", "url": "https://tools.itsmeeamith.tech/password-checker.html", "description": "See how long your password would survive a real cracking attack \u2014 and how to fix it.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Amith Sandesh"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="amith-design.css"><link rel="stylesheet" href="liquid-glass-lite.css"></head><body><div class="wrap">
+<header><a class="logo" href="https://tools.itsmeeamith.tech/">Happy<span>Hack</span> Tools</a>
+<nav><a href="https://tools.itsmeeamith.tech/">Tools</a><a href="https://tools.itsmeeamith.tech/soc-starter-kit.html">SOC Starter Kit</a><a href="https://instagram.com/amithh.cyber">@amithh.cyber</a></nav></header>
+<p class="breadcrumb"><a href="https://tools.itsmeeamith.tech/">← All tools</a> · Password · Password Strength Checker</p>
+
+<h1>Password Strength Checker</h1>
+<p class="lead">Type a password (or a similar one — never share your real passwords with any website,
+including this one). Everything is calculated on your device.</p><div class="privacy-note"><span aria-hidden="true">🔒</span><span><b>Runs in your browser.</b> Nothing you type here is uploaded or stored — close the tab and it is gone. This page also works offline once installed.</span></div>
+<label>Password to test</label>
+<input type="password" id="pw" placeholder="Type here…" autocomplete="off">
+<label><input type="checkbox" id="show"> Show password</label>
+<div class="meter"><div id="bar"></div></div>
+<div class="out" id="out">Start typing to see your score.</div>
+<h2>How to make it uncrackable</h2>
+<p>Length beats complexity. A 4-word passphrase like <code>correct-horse-battery-staple</code> style
+(random words, not that exact one!) beats <code>P@ssw0rd!</code> every time. Use a unique password
+per site, turn on two-factor authentication, and let a password manager remember them for you.
+Generate one with our <a href="https://tools.itsmeeamith.tech/password-generator.html">password generator</a>.</p>
+<script>
+const pw=document.getElementById('pw'),out=document.getElementById('out'),bar=document.getElementById('bar');
+document.getElementById('show').onchange=e=>pw.type=e.target.checked?'text':'password';
+const common=['password','123456','qwerty','letmein','admin','welcome','iloveyou','football','monkey','dragon','sunshine','princess','login','passw0rd','12345678','123456789','abc123','111111','123123','admin123'];
+function fmt(sec){if(sec<1)return'instantly';const u=[[31557600,'years'],[86400,'days'],[3600,'hours'],[60,'minutes'],[1,'seconds']];
+for(const[s,n]of u){if(sec>=s){const v=sec/s;return (v>1e12? v.toExponential(1):Math.round(v).toLocaleString())+' '+n}}return'instantly'}
+pw.oninput=()=>{const v=pw.value;if(!v){out.textContent='Start typing to see your score.';bar.style.width=0;return}
+let pool=0;if(/[a-z]/.test(v))pool+=26;if(/[A-Z]/.test(v))pool+=26;if(/[0-9]/.test(v))pool+=10;if(/[^a-zA-Z0-9]/.test(v))pool+=33;
+let bits=v.length*Math.log2(pool||1);const low=v.toLowerCase();
+let warn=[];if(common.some(c=>low.includes(c))){bits=Math.min(bits,18);warn.push('Contains a very common password pattern — attackers try these first.')}
+if(/(.)\1{2,}/.test(v))warn.push('Repeated characters add almost no strength.');
+if(/^(19|20)\d{2}/.test(v)||/\d{4}$/.test(v))warn.push('Years/dates are guessed early in attacks.');
+if(v.length<12)warn.push('Under 12 characters — length is your best defence.');
+const guesses=Math.pow(2,bits)/2, offline=guesses/1e10, online=guesses/100;
+let label,color;if(bits<28){label='Very weak';color='#f87171'}else if(bits<45){label='Weak';color='#fb923c'}
+else if(bits<65){label='Fair';color='#facc15'}else if(bits<90){label='Strong';color='#a3e635'}else{label='Excellent';color='#22d3ee'}
+bar.style.width=Math.min(100,bits)+'%';bar.style.background=color;
+out.textContent=`Strength: ${label}  ·  Entropy: ${bits.toFixed(0)} bits  ·  Length: ${v.length}
+Time to crack (offline, fast GPU rig): ${fmt(offline)}
+Time to crack (online, rate-limited login): ${fmt(online)}`+(warn.length?'\n\n⚠ '+warn.join('\n⚠ '):'\n\n✅ No obvious patterns detected. Still use a unique password + 2FA everywhere.')};
+</script>
+
+<section class="related-tools"><h2 class="cat-title">Related tools</h2><div class="grid"><div class="card"><h3>🎲 Password Generator</h3><p>Generate strong, random passwords locally with your browser's secure random generator.</p><a href="https://tools.itsmeeamith.tech/password-generator.html">Open →</a></div><div class="card"><h3>📖 Why your password is probably already cracked</h3><p>Length beats complexity. Here's the maths.</p><a href="https://tools.itsmeeamith.tech/strong-password-guide.html">Open →</a></div><div class="card"><h3>🎣 Phishing URL Checker</h3><p>Paste a suspicious link. We flag the tricks scammers use: fake domains, IP links, lookalike brands.</p><a href="https://tools.itsmeeamith.tech/phishing-checker.html">Open →</a></div></div></section>
+<div class="card" style="margin-top:36px"><h3>Found this useful?</h3><p>Share it with someone learning cybersecurity — it helps Happy Hack grow.</p>
+<p><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=Free%20cybersecurity%20tools%20%F0%9F%9B%A1%EF%B8%8F%20https%3A%2F%2Ftools.itsmeeamith.tech">WhatsApp</a>
+<a class="btn alt" target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A%2F%2Ftools.itsmeeamith.tech&text=Free%20cybersecurity%20tools">Telegram</a>
+<a class="btn alt" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Free%20cybersecurity%20tools%20that%20run%20in%20your%20browser&url=https%3A%2F%2Ftools.itsmeeamith.tech">X</a></p></div>
+<footer>Built by Amithh — learning ethical hacking &amp; SOC skills in public.
+Follow the journey on <a href="https://instagram.com/amithh.cyber">Instagram @amithh.cyber</a> ·
+<a href="https://itsmeeamith.tech">itsmeeamith.tech</a><br>
+All tools run 100% in your browser. Nothing you type is sent to a server. Educational use only.</footer>
+</div><script src="amith-design.js" defer></script><script src="liquid-glass-lite.js" defer></script></body></html>
